@@ -390,6 +390,55 @@ figcaption{font-size:12.5px;padding:8px 10px;color:#5b4a56;background:#fff;borde
   .hero::before{width:200px;height:200px;right:-100px;top:-100px;opacity:.7}
   .ex-text{font-size:15px}
 }
+
+/* ---------- Tela de entrada (layout dividido) ---------- */
+.gate{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:58% 42%;background:var(--bg);overflow:auto}
+.gate[hidden]{display:none}
+body.gated{overflow:hidden}
+.g-left{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:34px clamp(24px,3vw,44px);display:flex;flex-direction:column;
+  background:linear-gradient(135deg,#4A0230 0%,#6E0F45 38%,#7A1556 62%,#5A2A78 100%)}
+.g-left::before{content:"";position:absolute;right:-180px;bottom:-220px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFC26655,#FFA42722 45%,transparent 70%);z-index:-1}
+.g-left::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 100% 100%,transparent 0 58px,#ffffff07 58px 59px);z-index:-1}
+.g-brand{display:flex;align-items:center;gap:14px}
+.g-mark{width:48px;height:48px;border-radius:12px;background:#ffffff1f;border:1px solid #ffffff26;display:grid;place-items:center;flex-shrink:0}
+.g-name{font-family:"Arial Black","Segoe UI Black","Montserrat",var(--font-display);font-weight:900;font-size:clamp(26px,3vw,36px);letter-spacing:.05em;line-height:1;text-transform:uppercase}
+.g-name small{display:block;font-family:var(--font);font-weight:500;font-size:11.5px;letter-spacing:.26em;margin-top:8px;color:#F6DDEB}
+.g-tag{margin:36px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.6;font-weight:300}
+.g-tag b{font-weight:800;color:#FFB0D6}
+.g-tag b.o{color:#FFC266}
+.g-solar{margin-top:22px}
+.g-solar svg{height:18px;width:auto;opacity:.9}
+.g-solar .logo-letter{stroke:#fff}
+.g-feats{margin-top:auto;padding-top:40px;list-style:none;padding-left:0;display:grid;gap:16px;max-width:440px}
+.g-feats li{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:#FBEAF3}
+.g-feats .fi{width:34px;height:34px;border-radius:10px;background:#ffffff1c;border:1px solid #ffffff22;display:grid;place-items:center;flex-shrink:0}
+.g-right{display:flex;align-items:center;justify-content:flex-end;padding:30px clamp(20px,2.4vw,40px);background:linear-gradient(160deg,var(--bg),color-mix(in srgb,var(--bg) 88%,#550238 12%))}
+.g-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-md);padding:30px 28px 22px}
+.g-card h2{font-size:22px;font-weight:800;color:var(--text);margin:0}
+.g-card .sub{margin:6px 0 22px;color:var(--muted);font-size:13.5px}
+.g-card label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+.g-card label i{color:var(--danger);font-style:normal}
+.g-card .in{width:100%;height:44px;border-radius:12px;border:1.5px solid var(--border-strong);background:color-mix(in srgb,var(--info) 7%,var(--input-bg));padding:0 14px;font-size:14.5px;margin-bottom:16px}
+.g-card .in:focus{outline:none;border-color:var(--solar-2);box-shadow:0 0 0 4px var(--chip)}
+[data-theme="dark"] .g-card .in:focus{border-color:var(--sol);box-shadow:0 0 0 4px var(--sol-soft)}
+.g-card .err{color:var(--danger-text);font-size:12.5px;margin:-10px 0 12px;min-height:0}
+.g-btn{width:100%;height:48px;border:0;border-radius:12px;background:linear-gradient(90deg,#6E0F45,#550238);color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 16px rgba(85,2,56,.28);transition:transform .12s, filter .15s}
+.g-btn:hover{filter:brightness(1.12)}
+.g-btn:active{transform:scale(.985)}
+[data-theme="dark"] .g-btn{background:linear-gradient(90deg,#FFB957,#FFA427);color:#2A001C;box-shadow:none}
+.g-links{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.g-links button{border:0;background:none;padding:0;font-weight:700;font-size:13px;color:var(--link)}
+.g-links button:hover{text-decoration:underline}
+.g-note{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--border);font-size:12px;color:var(--faint);display:flex;gap:8px}
+.hello{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#FFE3BA;margin-top:20px}
+.hello button{border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:0;opacity:.85}
+@media (max-width:860px){
+  .gate{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .g-left{padding:26px 22px 28px}
+  .g-feats{display:none}
+  .g-tag{margin-top:22px}
+  .g-right{justify-content:center;padding:22px 16px 40px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
   .top,.side,.s-actions,.caller,.nextprev,.toast,.foot{display:none!important}
@@ -740,6 +789,48 @@ figcaption{font-size:12.5px;padding:8px 10px;color:#5b4a56;background:#fff;borde
 </div>
 </template>
 
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden>
+  <section class="g-left">
+    <div class="g-brand">
+      <span class="g-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFD7EA" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#FFA427" stroke="#FFA427"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></span>
+      <div class="g-name">Guia CRC<small>Central de Relacionamento ao Cliente</small></div>
+    </div>
+    <p class="g-tag">Script que <b>padroniza</b>.<br>Conhecimento que <b class="o">acolhe</b>.</p>
+    <div class="g-solar" aria-hidden="true"><svg class="logo-g" viewBox="0 0 930 104" aria-hidden="true">
+      <g fill="none" stroke-width="11" stroke-linejoin="miter">
+        <path class="logo-letter" d="M58 20C52 9 42 5 31 5 16 5 6 13 6 26 6 40 18 46 31 50 46 54 59 60 59 75 59 90 46 99 31 99 17 99 7 92 3 81"/>
+        <path class="logo-letter" d="M455 3V94H504"/>
+        <path class="logo-letter" d="M634 101L678 4 722 101"/>
+        <path class="logo-letter" d="M866 101V9H890C912 9 923 21 923 36 923 52 912 63 890 63H866M890 63L926 101"/>
+      </g>
+      <circle cx="251" cy="52" r="50" fill="#FFA427"/>
+    </svg></div>
+    <ul class="g-feats">
+      <li><span class="fi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="12" height="14" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg></span><span>Scripts padronizados para cada motivo: escolha, preencha e copie para o Órbita.</span></li>
+      <li><span class="fi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span>Busca inteligente: digite como o familiar fala e encontre o script e a apostila.</span></li>
+      <li><span class="fi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></span><span>Quem resolve: a equipe de destino certa para cada ticket.</span></li>
+      <li><span class="fi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></span><span>Apostila Nível I completa e quiz para treinar a equipe.</span></li>
+    </ul>
+  </section>
+  <section class="g-right">
+    <form class="g-card" id="gForm" autocomplete="off" novalidate>
+      <h2 id="gTitle">Entrar</h2>
+      <p class="sub">Diga quem está atendendo para personalizar o guia.</p>
+      <label for="gNome">Seu nome<i>*</i></label>
+      <input class="in" id="gNome" maxlength="40" placeholder="Ex.: Ana" autocomplete="given-name">
+      <div class="err" id="gErr" role="alert"></div>
+      <label for="gTurno">Turno</label>
+      <select class="in" id="gTurno"><option value="">Selecione (opcional)</option><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Madrugada</option></select>
+      <button class="g-btn" type="submit">Entrar no guia</button>
+      <div class="g-links">
+        <button type="button" id="gSkip">Entrar sem identificar</button>
+        <button type="button" id="gTheme">Modo claro / escuro</button>
+      </div>
+      <p class="g-note"><span>🔒</span><span>Sem senha e sem dados de pacientes. Seu nome fica salvo só neste navegador, para personalizar a tela.</span></p>
+    </form>
+  </section>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="zoom" id="zoom" role="dialog" aria-label="Imagem ampliada"><img alt=""></div>
 
@@ -1219,6 +1310,7 @@ function renderHome(){
         <button class="btn" data-go="#/treinar">Treinar com o quiz</button>
         <button class="btn" data-go="#/apostila">Ler a apostila</button>
       </div>
+      ${userName() ? `<div class="hello">👋 Olá, <b>${esc(userName())}</b>${user.turno ? ` · turno da ${esc(user.turno.toLowerCase())}` : ""}! <button id="swapUser">Trocar de atendente</button></div>` : ""}
       <div style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <span class="gift"><span class="g">✦</span>Feliz Natal, equipe CRC! Um presente feito com carinho para quem cuida de quem cuida.</span>
         <button class="btn sm" id="snowBtn" style="padding:4px 12px">${snowOff ? "Ligar" : "Desligar"} brilho</button>
@@ -1271,6 +1363,7 @@ function renderHome(){
     </div>
     ${footer()}
   </div>`;
+  $("#swapUser")?.addEventListener("click", openGate);
   $("#snowBtn").addEventListener("click", () => {
     const off = !$("#hero").classList.contains("snow-off");
     $("#hero").classList.toggle("snow-off", off); store.set("crc_snow_off", off);
@@ -1658,6 +1751,7 @@ document.addEventListener("click", e => { if (!e.target.closest(".search")) clos
 
 /* ---------- Atalhos de teclado ---------- */
 document.addEventListener("keydown", e => {
+  if (!$("#gate").hidden) return;
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))){ e.preventDefault(); $("#q").focus(); $("#q").select(); }
   if (e.key === "Escape"){ $("#zoom").classList.remove("open"); document.body.classList.remove("side-open"); }
@@ -1670,7 +1764,28 @@ document.addEventListener("keydown", e => {
   }
 });
 
+/* ---------- Tela de entrada ---------- */
+let user = store.get("crc_user", null);
+function userName(){ return user && user.nome ? user.nome : ""; }
+function openGate(){
+  const g = $("#gate"); g.hidden = false; document.body.classList.add("gated");
+  $("#gNome").value = userName(); $("#gTurno").value = (user && user.turno) || ""; $("#gErr").textContent = "";
+  setTimeout(() => $("#gNome").focus(), 30);
+}
+function closeGate(){ $("#gate").hidden = true; document.body.classList.remove("gated"); route(); }
+$("#gForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const nome = $("#gNome").value.replace(/\s+/g, " ").trim();
+  if (!nome){ $("#gErr").textContent = "Informe seu nome ou use “Entrar sem identificar”."; $("#gNome").focus(); return; }
+  user = {nome: nome.slice(0, 40), turno: $("#gTurno").value};
+  store.set("crc_user", user);
+  closeGate(); toast(`Bem-vindo(a), ${user.nome}! Bom atendimento.`);
+});
+$("#gSkip").addEventListener("click", () => { user = {nome:"", turno:""}; store.set("crc_user", user); closeGate(); });
+$("#gTheme").addEventListener("click", () => $("#themeBtn").click());
+
 buildIndex();
+if (!user) openGate();
 route();
 </script>
 </body>
